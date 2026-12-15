@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almost Twins — Spot the Difference</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="festival-shell">
+  <header id="top-bar">
+    <div id="title-block">
+      <div id="title-row">
+        <h1 id="game-title">ALMOST&nbsp;TWINS</h1>
+        <p id="scene-subtitle">Lantern River Market · Classic</p>
+      </div>
+      <nav id="scene-and-level-tabs" aria-label="Scene and difficulty">
+        <button class="scene-tab is-active" data-scene="0" type="button">1 Lantern</button>
+        <button class="scene-tab" data-scene="1" type="button">2 Greenhouse</button>
+        <button class="scene-tab" data-scene="2" type="button">3 Harbor</button>
+        <span id="tab-divider" aria-hidden="true"></span>
+        <button class="level-chip" data-level="story" type="button">Story</button>
+        <button class="level-chip is-active" data-level="classic" type="button">Classic</button>
+        <button class="level-chip" data-level="expert" type="button">Expert</button>
+      </nav>
+    </div>
+
+    <div id="remaining-pill" aria-live="polite">
+      <div id="remaining-count">10 LEFT</div>
+      <div id="progress-dots" aria-hidden="true"></div>
+      <div id="found-count">0 of 10 found</div>
+    </div>
+
+    <div id="status-and-buttons">
+      <div id="timer-block">
+        <div id="timer-readout">4:00</div>
+        <div id="timer-track"><div id="timer-fill"></div></div>
+      </div>
+      <div id="score-block">
+        <div id="score-readout">0</div>
+        <div id="combo-readout">SCORE</div>
+      </div>
+      <button id="hint-button" type="button" title="Hint (H) — costs 150 points">Hint ×3</button>
+      <button id="lens-button" type="button" title="Magnifying lens (L)">Lens</button>
+      <button id="pause-button" type="button" title="Pause (P)">Pause</button>
+      <button id="sound-button" type="button" title="Sound on or off (M)">Sound</button>
+    </div>
+  </header>
+
+  <main id="panel-stage">
+    <canvas id="twin-panels" width="1232" height="600" tabindex="0"
+      aria-label="Two nearly identical festival pictures. Click a difference in either picture, or use arrow keys and Enter."></canvas>
+
+    <div id="pause-overlay" class="overlay-card" hidden>
+      <h2>Paused</h2>
+      <p>The festival bell waits for you.</p>
+      <button id="resume-button" type="button">Keep hunting</button>
+      <button id="restart-from-pause-button" type="button">Restart hunt</button>
+    </div>
+
+    <div id="win-overlay" class="overlay-card" hidden>
+      <h2 id="win-heading">Every twin spotted!</h2>
+      <div id="win-stars" aria-label="Stars earned">★★★</div>
+      <p id="win-summary">Score 0</p>
+      <button id="next-scene-button" type="button">Next scene</button>
+      <button id="replay-button" type="button">Play again</button>
+    </div>
+
+    <div id="timeout-overlay" class="overlay-card" hidden>
+      <h2>The bell rang!</h2>
+      <p id="timeout-summary">A few differences slipped away.</p>
+      <button id="show-me-button" type="button">Show me</button>
+      <button id="try-again-button" type="button">Try again</button>
+    </div>
+  </main>
+
+  <footer id="bottom-strip">
+    <div id="toast-message">Click either picture where the twins disagree.</div>
+    <div id="found-chips" aria-label="Differences found so far"></div>
+    <div id="controls-hint">Click either picture · H hint · L lens · arrows + Enter · Tab switches picture</div>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
